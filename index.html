@@ -1,13 +1,78 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>wdd330-movie-watchlist</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMood — Curated Film Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/src/css/style.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="/index.html" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" stroke="#00e054" stroke-width="2" />
+          <path d="M10 9L15 12L10 15V9Z" fill="#00e054" />
+        </svg>
+        <span>CINEMOOD</span>
+      </a>
+
+      <form id="search-form" class="header-search">
+        <input type="search" id="search-input" placeholder="Search films, directors, titles..."
+          aria-label="Search movies by title" required />
+        <button type="submit" aria-label="Search">↵</button>
+      </form>
+
+      <nav class="main-nav">
+        <a href="/index.html" class="active">Films</a>
+        <a href="/watchlist.html">
+          Watchlist <span id="watchlist-count" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filter-bar">
+      <div class="filter-header">
+        <p class="eyebrow">BROWSE BY MOOD</p>
+        <h1 id="section-title">Trending This Week</h1>
+      </div>
+
+      <div id="mood-filters" class="mood-pills" role="group" aria-label="Filter by mood">
+        <button type="button" class="mood-btn active" data-mood="trending">Trending</button>
+        <button type="button" class="mood-btn" data-mood="adrenaline">Adrenaline</button>
+        <button type="button" class="mood-btn" data-mood="feelgood">Feel-Good</button>
+        <button type="button" class="mood-btn" data-mood="mindbending">Mind-Bending</button>
+        <button type="button" class="mood-btn" data-mood="thriller">Thriller</button>
+        <button type="button" class="mood-btn" data-mood="cozy">Drama &amp; Cozy</button>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div id="movie-grid" class="movie-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="movie-modal" class="movie-modal">
+    <div id="modal-content" class="modal-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CINEMOOD &mdash; Film Data via TMDB &amp; OMDb</span>
+      <span>WDD 330 Web Frontend Project</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+
 </html>
